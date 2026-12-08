@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ഖുർആൻ പഠനവും റിവിഷനും | Smart Hifz & Revision</title>
+  <title>ഖുർആൻ പഠനവും റിവിഷനും | Hifz & Revision</title>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Sans+Malayalam:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -18,7 +18,6 @@
       --muted: #64748b;
       --border: #cbd5e1;
       --danger: #dc2626;
-      --success: #16a34a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,32 +26,34 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      min-height: 100vh;
     }
 
     /* Header */
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: white;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.4rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      gap: 0.8rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 50;
     }
-    header h1 { font-size: 1.3rem; font-weight: 800; }
+    header h1 { font-size: 1.25rem; font-weight: 800; }
     .nav-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .nav-btn {
-      background: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.16);
       color: white;
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.52rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
       font-family: inherit;
     }
     .nav-btn.active, .nav-btn:hover {
@@ -61,112 +62,89 @@
     }
 
     .container {
-      max-width: 1240px;
-      margin: 1.25rem auto;
-      padding: 0 1rem;
+      max-width: 1180px;
+      margin: 1.2rem auto;
+      padding: 0 1rem 2rem;
     }
     .hidden { display: none !important; }
 
-    /* Stage Quick-Test Bar (Demonstrating Stages 1 to 4) */
-    .stage-simulator-bar {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
+    /* Admin Preview Banner */
+    .preview-banner {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 0.7rem 1rem;
       border-radius: 12px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .stage-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .stage-btn {
-      background: white;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 0.4rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      align-items: center;
+      gap: 0.6rem;
       font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .stage-btn.active, .stage-btn:hover {
-      background: #f59e0b;
-      color: white;
     }
 
-    /* Daily Flow Mode Cards */
-    .daily-flow-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .flow-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .flow-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .flow-card.active {
-      border-color: var(--primary);
+    /* Student Home Practice Header Pill */
+    .home-practice-banner {
+      max-width: 920px;
+      margin: 0 auto 0.9rem;
       background: #ccfbf1;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
-    }
-    .flow-card.rev.active {
-      border-color: var(--rev-color);
-      background: #e0e7ff;
-    }
-    .flow-card .badge {
-      display: inline-block;
-      font-size: 0.75rem;
+      border: 1px solid #5eead4;
+      color: var(--primary-dark);
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 99px;
-      background: var(--primary);
-      color: white;
-      margin-bottom: 0.35rem;
-    }
-    .flow-card.rev .badge { background: var(--rev-color); }
-    .flow-card.combo .badge { background: var(--accent); }
-    .flow-card h3 { font-size: 1.02rem; margin-bottom: 0.2rem; }
-    .flow-card p { font-size: 0.83rem; color: var(--muted); }
-
-    /* Player Grid */
-    .player-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 1.25rem;
-    }
-    @media (max-width: 900px) {
-      .player-grid { grid-template-columns: 1fr; }
+      font-size: 0.92rem;
     }
 
-    .card {
+    /* Player Card (Shared between Student & Admin Classroom Test) */
+    .player-card {
       background: var(--surface);
-      border-radius: 16px;
-      padding: 1.25rem;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-radius: 18px;
+      padding: 1.3rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
       border: 1px solid #e2e8f0;
+      max-width: 920px;
+      margin: 0 auto;
     }
 
-    /* Video & Projector Display */
+    /* Video Wrapper + Transparent Protection Overlay */
     .video-wrapper {
       position: relative;
       background: #0f172a;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 16 / 9;
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 1;
     }
-    video { width: 100%; height: 100%; object-fit: contain; }
+    .video-wrapper video,
+    .video-wrapper iframe,
+    .video-wrapper #yt-player-slot {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Transparent Overlay: Prevents touch/seek/pause on video while letting buttons below work */
+    .video-shield-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: transparent;
+      cursor: not-allowed;
+      touch-action: none;
+    }
 
     .demo-screen {
       width: 100%;
@@ -177,92 +155,103 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
+      padding: 1.2rem;
       text-align: center;
+      position: relative;
+      z-index: 5;
     }
     .arabic-display {
       font-family: 'Amiri Quran', serif;
-      font-size: clamp(1.7rem, 3.8vw, 2.8rem);
+      font-size: clamp(1.75rem, 4.2vw, 3rem);
       color: #fef08a;
-      margin: 0.8rem 0;
+      margin: 0.7rem 0;
       direction: rtl;
-      line-height: 1.8;
+      line-height: 1.85;
     }
     .timer-pill {
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.55);
       padding: 0.25rem 0.85rem;
       border-radius: 99px;
       font-family: monospace;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #5eead4;
     }
 
-    /* Status & Loop Indicator */
+    /* Status & Loop / Revision Strip */
     .status-strip {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-top: 0.9rem;
-      padding: 0.8rem 1rem;
+      gap: 0.7rem;
+      margin-top: 1rem;
+      padding: 0.85rem 1.05rem;
       background: #f8fafc;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
     .status-pill {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--primary-dark);
     }
     .loop-badge {
       background: #fef3c7;
       color: #92400e;
-      border: 1px solid #f59e0b;
-      padding: 0.35rem 0.85rem;
-      border-radius: 8px;
+      border: 2px solid #f59e0b;
+      padding: 0.35rem 0.9rem;
+      border-radius: 10px;
       font-weight: 800;
       font-size: 1.05rem;
     }
     .rev-badge {
       background: #e0e7ff;
       color: #3730a3;
-      border: 1px solid #6366f1;
-      padding: 0.35rem 0.85rem;
-      border-radius: 8px;
+      border: 2px solid #6366f1;
+      padding: 0.35rem 0.9rem;
+      border-radius: 10px;
       font-weight: 800;
       font-size: 0.95rem;
     }
 
-    /* Big Projector Buttons */
-    .big-controls {
+    /* Big Student Controls (Previous, Repeat Verse, Next) - Above Overlay */
+    .student-controls {
+      position: relative;
+      z-index: 30;
       display: grid;
-      grid-template-columns: 1fr 2.2fr;
-      gap: 0.9rem;
-      margin-top: 1rem;
+      grid-template-columns: 1fr 1fr 1.8fr;
+      gap: 0.85rem;
+      margin-top: 1.1rem;
     }
-    .btn-projector {
+    @media (max-width: 640px) {
+      .student-controls { grid-template-columns: 1fr 1fr; }
+      .btn-next { grid-column: span 2; }
+    }
+    .btn-big {
       border: none;
       border-radius: 14px;
       padding: 1.15rem 1rem;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      transition: transform 0.1s, background 0.2s;
+      gap: 0.45rem;
       font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+      user-select: none;
     }
-    .btn-projector:active { transform: scale(0.98); }
-    .btn-play { background: var(--primary); color: white; }
-    .btn-play:hover { background: var(--primary-dark); }
+    .btn-big:active { transform: scale(0.97); }
+    .btn-prev { background: #e2e8f0; color: #1e293b; }
+    .btn-prev:hover { background: #cbd5e1; }
+    .btn-repeat { background: var(--primary); color: white; }
+    .btn-repeat:hover { background: var(--primary-dark); }
     .btn-next {
       background: var(--accent);
       color: white;
-      font-size: 1.45rem;
-      box-shadow: 0 6px 15px rgba(217, 119, 6, 0.35);
+      font-size: 1.42rem;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
     }
     .btn-next:hover { background: var(--accent-hover); }
     .btn-next.pulse { animation: pulseGlow 1.4s infinite; }
@@ -272,277 +261,331 @@
       100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
     }
 
-    .sub-controls {
+    /* Admin Panel Styling */
+    .admin-top-bar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.2rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 0.85rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
     }
+    .stage-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .stage-btn {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .stage-btn.active, .stage-btn:hover {
+      background: #f59e0b;
+      color: white;
+    }
+
+    /* Admin Classroom Mode Bar */
+    .admin-mode-bar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .mode-pill-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-pill-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.28rem;
+      font-size: 0.88rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.58rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.72rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
     .btn-sm {
-      padding: 0.5rem 0.85rem;
+      padding: 0.48rem 0.82rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: white;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
-    .btn-sm.active-toggle {
-      background: #fef3c7;
-      border-color: var(--accent);
-      color: #92400e;
+    .btn-danger-sm {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
     }
-
-    /* Playlist / Queue Panel */
-    .queue-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.8rem;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 0.6rem;
-    }
-    .section-divider {
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 0.4rem 0.75rem;
-      border-radius: 6px;
-      margin-top: 0.4rem;
-    }
-    .section-divider.rev-div {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-    .ayah-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      max-height: 490px;
+    .list-box {
+      max-height: 220px;
       overflow-y: auto;
+      margin-bottom: 0.8rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.5rem;
     }
-    .ayah-item {
-      padding: 0.75rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .manage-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .ayah-item:hover { background: #f8fafc; }
-    .ayah-item.current {
-      background: #ccfbf1;
-      border-color: var(--primary);
-      border-width: 2px;
-    }
-    .ayah-item.current.is-rev {
-      background: #e0e7ff;
-      border-color: var(--rev-color);
-    }
-    .ayah-item.done { opacity: 0.6; background: #f8fafc; }
-    .ayah-meta { font-size: 0.82rem; color: var(--muted); }
-    .ayah-title { font-weight: 700; font-size: 0.96rem; }
-
-    /* Admin Panel */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.25rem;
-    }
-    .form-group { margin-bottom: 0.9rem; }
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 0.5rem;
       font-size: 0.88rem;
     }
-    .form-control {
-      width: 100%;
-      padding: 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.93rem;
-    }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.75rem 1.1rem;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.98rem;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .chapter-manage-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 0.55rem;
-      gap: 0.5rem;
-    }
+    .manage-row:last-child { border-bottom: none; }
     .tag-btn {
-      padding: 0.3rem 0.6rem;
-      font-size: 0.8rem;
+      padding: 0.28rem 0.55rem;
+      font-size: 0.78rem;
       border-radius: 6px;
       border: 1px solid var(--border);
+      background: white;
       cursor: pointer;
       font-weight: 700;
       font-family: inherit;
     }
     .tag-btn.selected { background: var(--primary); color: white; border-color: var(--primary); }
+    .tag-btn.del { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+    .embed-preview-box {
+      margin-top: 0.55rem;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .admin-timestamp-player {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 0.65rem;
+      margin-bottom: 0.85rem;
+      color: white;
+    }
+    .admin-timestamp-player video {
+      width: 100%;
+      height: 165px;
+      border-radius: 8px;
+      background: #000;
+    }
   </style>
 </head>
 <body>
 
-<header>
+<header id="main-header">
   <div>
-    <h1>📖 ഖുർആൻ പഠനവും റിവിഷനും (Smart Hifz & Revision)</h1>
-    <small style="opacity: 0.9;">ഭാഗങ്ങളായി പഠിക്കുന്നതിനും കൃത്യമായ ക്രമത്തിൽ റിവിഷൻ ചെയ്യുന്നതിനുമുള്ള സിസ്റ്റം</small>
+    <h1>📖 ഖുർആൻ പഠനവും റിവിഷനും</h1>
+    <small id="header-subtitle" style="opacity: 0.9;">വീട്ടിലെ പരിശീലനം & ക്ലാസ്സ് റിവിഷൻ സിസ്റ്റം</small>
   </div>
-  <div class="nav-tabs">
-    <button class="nav-btn active" onclick="switchTab('classroom')">🖥️ പഠനവും റിവിഷനും (Player)</button>
-    <button class="nav-btn" onclick="switchTab('admin')">⚙️ അഡ്മിൻ പാനൽ (Admin)</button>
+  <div class="nav-tabs" id="header-nav-tabs">
+    <button class="nav-btn active" id="tab-student-btn" onclick="switchView('student')">🏠 സ്റ്റുഡന്റ് പാനൽ (വീട്ടിലെ പരിശീലനം)</button>
+    <button class="nav-btn" id="tab-admin-btn" onclick="switchView('admin')">⚙️ അഡ്മിൻ പാനൽ (Admin)</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- ==================== CLASSROOM / HOME PLAYER VIEW ==================== -->
-  <div id="view-classroom">
+  <!-- ==================== 1. STUDENT PANEL (HOME PRACTICE ONLY) ==================== -->
+  <div id="view-student">
 
-    <!-- Quick Stage Simulator (To verify Stage 1, 2, 3, 4 rules immediately) -->
-    <div class="stage-simulator-bar">
-      <div>
-        <strong style="color:#92400e; font-size:0.92rem;">🧪 ഉദാഹരണ ഘട്ടങ്ങൾ (പരിശോധിക്കാൻ ക്ലിക്ക് ചെയ്യുക):</strong>
-        <div style="font-size:0.8rem; color:#78350f;">ഓരോ ഘട്ടത്തിലും 10x ആവർത്തനവും തുടർന്നുള്ള റിവിഷൻ ക്രമവും താഴെ കാണാം</div>
-      </div>
-      <div class="stage-btns" id="stage-buttons-container">
-        <!-- Populated dynamically from chapters -->
-      </div>
+    <!-- Visible only when Admin opens "Preview as Student" -->
+    <div id="admin-preview-banner" class="preview-banner hidden">
+      <span>👁️ അഡ്മിൻ പ്രിവ്യൂ മോഡ്: വീട്ടിൽ കുട്ടികൾക്ക് കാണുന്ന "വീട്ടിലെ പരിശീലനം" സ്ക്രീൻ ആണിത്.</span>
+      <button class="btn-sm" style="background:#92400e; color:white; border:none;" onclick="switchView('admin')">← അഡ്മിൻ പാനലിലേക്ക് മടങ്ങുക</button>
     </div>
 
-    <!-- Daily Flow Mode Selector -->
-    <div class="daily-flow-bar">
-      <div class="flow-card active" id="mode-new-10x" onclick="selectStudyMode('new-10x')">
-        <span class="badge">പുതിയ ഭാഗം (10x Loop)</span>
-        <h3 id="card-new-title">ഇന്നത്തെ പുതിയ ഭാഗം (10x)</h3>
-        <p>പുതുതായി എടുക്കുന്ന ഭാഗം 10 പ്രാവശ്യം തുടർച്ചയായി പഠിക്കാൻ (1/10 – 10/10).</p>
-      </div>
-
-      <div class="flow-card rev" id="mode-revision-only" onclick="selectStudyMode('revision-only')">
-        <span class="badge">റിവിഷൻ മാത്രം (ക്ലാസ്സിൽ രാവിലെ)</span>
-        <h3>മുൻ ഭാഗങ്ങളുടെ റിവിഷൻ</h3>
-        <p>നിലവിലെ സൂറത്തിലെ മുൻ ഭാഗങ്ങളും തുടർന്ന് മുൻ സൂറത്തുകളും (ആദ്യം മുതൽ അവസാനം വരെ).</p>
-      </div>
-
-      <div class="flow-card combo" id="mode-full-daily" onclick="selectStudyMode('full-daily')">
-        <span class="badge">ഹോം പ്രാക്ടീസ് (10x + റിവിഷൻ)</span>
-        <h3>പുതിയ ഭാഗം (10x) + തുടർന്ന് റിവിഷൻ</h3>
-        <p>10 പ്രാവശ്യം പുതിയ ഭാഗം കഴിഞ്ഞാലുടൻ താനെ റിവിഷൻ ഭാഗത്തേക്ക് നീങ്ങും.</p>
-      </div>
+    <!-- Simple Home Practice Banner (No extra modes/controls for kids) -->
+    <div class="home-practice-banner" id="student-home-banner">
+      <span>🏠 വീട്ടിലെ പരിശീലനം: പുതിയ പാഠം (10x) + റിവിഷൻ</span>
+      <span id="student-active-lesson-label" style="font-size:0.85rem;">പാഠഭാഗം ലോഡ് ആകുന്നു...</span>
     </div>
 
-    <div class="player-grid">
-      <!-- Left: Video & Big Projector Controls -->
-      <div class="card">
-        <div class="video-wrapper">
-          <video id="quran-video" class="hidden" playsinline></video>
+    <!-- Clean Distraction-Free Player Card (Shared slot for Student & Admin Classroom Test) -->
+    <div class="player-card" id="shared-player-card">
+      <div class="video-wrapper">
+        <!-- Transparent Overlay Shield: Blocks direct touch/seek on video without blocking buttons below -->
+        <div class="video-shield-overlay" title="താഴെയുള്ള Previous / Next ബട്ടണുകൾ ഉപയോഗിക്കുക"></div>
 
-          <!-- Built-in Visual/Audio Demo Simulator -->
-          <div id="demo-player" class="demo-screen">
-            <div class="timer-pill" id="demo-time-display">0.0s / 0.0s</div>
-            <div style="margin-top:0.4rem; font-size:0.95rem; color:#99f6e4;" id="demo-surah-label">സൂറത്ത്</div>
-            <div class="arabic-display" id="demo-arabic-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            <div style="font-size:0.82rem; opacity:0.85;">
-              (Demo മോഡ്: അഡ്മിൻ പാനലിൽ MP4 വീഡിയോ നൽകിയാൽ യഥാർത്ഥ വീഡിയോ ഇവിടെ പ്ലേ ആകും)
-            </div>
-          </div>
-        </div>
+        <!-- 1. YouTube Auto-Embed Slot -->
+        <div id="yt-player-slot" class="hidden"></div>
 
-        <!-- Status & Loop/Revision Indicator -->
-        <div class="status-strip">
-          <div>
-            <div class="status-pill" id="current-status-text">തയ്യാറാണ് - Play അമർത്തുക</div>
-            <div style="font-size:0.85rem; color:var(--muted);" id="current-chapter-subtitle">വിവരങ്ങൾ</div>
-          </div>
-          <div id="phase-indicator-box">
-            <span class="loop-badge" id="loop-badge">ആവർത്തനം: <span id="loop-count">1</span> / 10</span>
-            <span class="rev-badge hidden" id="rev-badge">📖 റിവിഷൻ (Next അമർത്തുക)</span>
-          </div>
-        </div>
+        <!-- 2. Local / Direct MP4 Video -->
+        <video id="quran-video" class="hidden" playsinline></video>
 
-        <!-- Big Projector Buttons -->
-        <div class="big-controls">
-          <button class="btn-projector btn-play" id="btn-play-pause" onclick="togglePlayPause()">
-            ▶️ Play
-          </button>
-          <button class="btn-projector btn-next" id="btn-next-ayah" onclick="handleNextButton()">
-            ⏭️ NEXT ആയത്ത്
-          </button>
-        </div>
-
-        <!-- Secondary Utility Controls -->
-        <div class="sub-controls">
-          <button class="btn-sm" onclick="replayCurrentAyah()">🔄 ഈ ആയത്ത് വീണ്ടും</button>
-          <button class="btn-sm active-toggle" id="btn-toggle-autopause" onclick="toggleAutoPause()">⏸️ Auto-Pause at End: ON</button>
-          <button class="btn-sm" onclick="resetSession()">↺ തുടക്കം മുതൽ റീസെറ്റ്</button>
+        <!-- 3. Built-in Visual Fallback -->
+        <div id="demo-player" class="demo-screen">
+          <div class="timer-pill" id="demo-time-display">0.0s / 0.0s</div>
+          <div style="margin-top:0.4rem; font-size:1rem; color:#99f6e4;" id="demo-surah-label">സൂറത്ത്</div>
+          <div class="arabic-display" id="demo-arabic-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         </div>
       </div>
 
-      <!-- Right: Structured Queue (10x Part + Revision Parts) -->
-      <div class="card">
-        <div class="queue-header">
-          <div>
-            <h3 id="queue-title">പഠന & റിവിഷൻ ക്രമം</h3>
-            <small style="color:var(--muted);" id="queue-desc">ഓരോ ആയത്ത് കഴിയുമ്പോഴും Pause ആകും</small>
-          </div>
+      <!-- Current Ayah & 10x / Revision Status -->
+      <div class="status-strip">
+        <div>
+          <div class="status-pill" id="current-status-text">തയ്യാറാണ് — തുടങ്ങാൻ NEXT അമർത്തുക</div>
+          <div style="font-size:0.85rem; color:var(--muted);" id="current-chapter-subtitle">വിവരങ്ങൾ</div>
         </div>
+        <div>
+          <span class="loop-badge" id="loop-badge">ആവർത്തനം: <span id="loop-count">1</span> / 10</span>
+          <span class="rev-badge hidden" id="rev-badge">📖 റിവിഷൻ (Next അമർത്തുക)</span>
+        </div>
+      </div>
 
-        <div class="ayah-list" id="ayah-queue-list">
-          <!-- Populated dynamically -->
-        </div>
+      <!-- Large Projector & Mobile Friendly Buttons (Previous, Repeat Verse, Next) -->
+      <div class="student-controls">
+        <button class="btn-big btn-prev" onclick="handlePreviousButton()">
+          ⏮️ Previous
+        </button>
+        <button class="btn-big btn-repeat" onclick="replayCurrentAyah()">
+          🔄 Repeat Verse
+        </button>
+        <button class="btn-big btn-next" id="btn-next-ayah" onclick="handleNextButton()">
+          NEXT ആയത്ത് ⏭️
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== ADMIN PANEL VIEW ==================== -->
+  <!-- ==================== 2. ADMIN PANEL (CLASSROOM FLOW + FULL MANAGEMENT) ==================== -->
   <div id="view-admin" class="hidden">
+
+    <!-- Top Bar: Stage Selector & Preview as Student -->
+    <div class="admin-top-bar">
+      <div>
+        <strong style="font-size:0.95rem; color:var(--primary-dark);">📌 നിലവിലെ ഘട്ടം / പാഠഭാഗം തിരഞ്ഞെടുക്കുക:</strong>
+        <div class="stage-btns" id="stage-buttons-container" style="margin-top:0.45rem;"></div>
+      </div>
+      <div>
+        <button class="btn-primary" style="width:auto; background:var(--accent);" onclick="openStudentPreview()">
+          👁️ Preview as Student (പരിശോധിക്കുക)
+        </button>
+      </div>
+    </div>
+
+    <!-- Classroom Flow Selector (Inside Admin Panel) -->
+    <div class="admin-mode-bar">
+      <div>
+        <strong style="font-size:0.92rem; color:#1e293b;">🏫 ക്ലാസ്സ്‌റൂം / പരിശോധനാ മോഡ്:</strong>
+        <div style="font-size:0.78rem; color:var(--muted);">രാവിലെ ക്ലാസ്സിൽ ആദ്യം റിവിഷൻ മാത്രം, ശേഷം പുതിയ പാഠം 10x എന്നിവ പ്ലേ ചെയ്യാം (സ്റ്റുഡന്റ് പാനലിൽ എപ്പോഴും "10x + റിവിഷൻ" ആയിരിക്കും).</div>
+      </div>
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;" id="admin-flow-buttons">
+        <button class="mode-pill-btn" data-mode="revision-only" onclick="setAdminClassroomMode('revision-only')">📖 റിവിഷൻ മാത്രം (രാവിലെ ക്ലാസ്സിൽ)</button>
+        <button class="mode-pill-btn" data-mode="new-10x" onclick="setAdminClassroomMode('new-10x')">🔁 പുതിയ ഭാഗം (10x മാത്രം)</button>
+        <button class="mode-pill-btn active" data-mode="full-daily" onclick="setAdminClassroomMode('full-daily')">🏠 10x + റിവിഷൻ (Home Flow)</button>
+      </div>
+    </div>
+
+    <!-- Live Classroom Player Mount inside Admin View -->
+    <div id="admin-classroom-player-mount" style="margin-bottom:1.3rem;"></div>
+
     <div class="admin-grid">
 
-      <!-- 1. Add Surah & Video -->
+      <!-- 1. Add Surah + Auto YouTube Embed -->
       <div class="card">
-        <h3 style="margin-bottom:0.9rem;">1. സൂറത്തും ഒറ്റ വീഡിയോയും ചേർക്കുക</h3>
+        <h3 style="margin-bottom:0.8rem;">1. സൂറത്തും വീഡിയോയും ചേർക്കുക</h3>
         <div class="form-group">
-          <label>സൂറത്തിന്റെ പേര് (ഉദാ: സൂറത്തുൽ ഫലഖ്)</label>
-          <input type="text" id="admin-surah-name" class="form-control" placeholder="സൂറത്തിന്റെ പേര്">
+          <label>സൂറത്തിന്റെ പേര്</label>
+          <input type="text" id="admin-surah-name" class="form-control" placeholder="ഉദാ: സൂറത്തുൽ ഫലഖ്">
         </div>
         <div class="form-group">
-          <label>വീഡിയോ ലിങ്ക് (Direct MP4 URL) അല്ലെങ്കിൽ ലോക്കൽ ഫയൽ</label>
-          <input type="text" id="admin-video-url" class="form-control" placeholder="https://example.com/surah.mp4 (ഒഴിച്ചിട്ടാൽ Demo മോഡ്)">
-          <input type="file" id="admin-video-file" accept="video/*" style="margin-top:0.45rem; font-size:0.85rem;" onchange="handleLocalVideoUpload(event)">
+          <label>YouTube ലിങ്ക് (ഓട്ടോമാറ്റിക് എംബഡ് ആകും)</label>
+          <input type="text" id="admin-yt-url" class="form-control" placeholder="https://youtu.be/... അല്ലെങ്കിൽ https://www.youtube.com/watch?v=..." oninput="previewAutoEmbed()">
+          <div class="embed-preview-box" id="yt-auto-preview">
+            ലിങ്ക് നൽകുമ്പോൾ Video ID താനെ വേർതിരിച്ച് പ്രിവ്യൂ കാണിക്കും.
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="font-size:0.82rem; color:var(--muted);">അല്ലെങ്കിൽ ലോക്കൽ MP4 ഫയൽ (ഐച്ഛികം):</label>
+          <input type="file" id="admin-video-file" accept="video/*" style="font-size:0.82rem;" onchange="handleLocalVideoUpload(event)">
         </div>
         <button class="btn-primary" onclick="addSurah()">+ സൂറത്ത് സേവ് ചെയ്യുക</button>
+
+        <hr style="margin:0.9rem 0; border:none; border-top:1px solid var(--border);">
+        <strong style="font-size:0.88rem;">ചേർത്ത സൂറത്തുകൾ (ഡിലീറ്റ് ചെയ്യാം):</strong>
+        <div class="list-box" id="admin-surah-list" style="margin-top:0.4rem;"></div>
       </div>
 
-      <!-- 2. Add Verse Timestamps -->
+      <!-- 2. Verse Timestamps (Start - End) -->
       <div class="card">
-        <h3 style="margin-bottom:0.9rem;">2. ആയത്ത് ടൈംസ്റ്റാമ്പുകൾ (Start – End)</h3>
+        <h3 style="margin-bottom:0.8rem;">2. ആയത്ത് ടൈംസ്റ്റാമ്പുകൾ (Start – End)</h3>
         <div class="form-group">
           <label>സൂറത്ത് തിരഞ്ഞെടുക്കുക</label>
-          <select id="admin-verse-surah" class="form-control"></select>
+          <select id="admin-verse-surah" class="form-control" onchange="onAdminVerseSurahChange()"></select>
         </div>
+
+        <div id="admin-mp4-helper" class="admin-timestamp-player hidden">
+          <video id="admin-preview-video" controls></video>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.4rem; font-size:0.82rem;">
+            <span>സമയം: <strong id="admin-live-sec" style="color:#5eead4;">0.0s</strong></span>
+            <div style="display:flex; gap:0.35rem;">
+              <button type="button" class="tag-btn" onclick="markAdminTime('start')">⏱️ Set Start</button>
+              <button type="button" class="tag-btn" onclick="markAdminTime('end')">⏹️ Set End</button>
+            </div>
+          </div>
+        </div>
+
         <div class="row-2">
           <div class="form-group">
             <label>ആയത്ത് നമ്പർ</label>
@@ -555,23 +598,27 @@
         </div>
         <div class="row-2">
           <div class="form-group">
-            <label>തുടക്ക സമയം (Start - sec)</label>
+            <label>Start (സെക്കൻഡ്)</label>
             <input type="number" step="0.1" id="admin-start-sec" class="form-control" placeholder="0.0">
           </div>
           <div class="form-group">
-            <label>അവസാന സമയം (End - sec)</label>
+            <label>End (സെക്കൻഡ്)</label>
             <input type="number" step="0.1" id="admin-end-sec" class="form-control" placeholder="4.5">
           </div>
         </div>
         <button class="btn-primary" onclick="addVerseTimestamp()">+ ആയത്ത് ടൈംസ്റ്റാമ്പ് ചേർക്കുക</button>
+
+        <hr style="margin:0.9rem 0; border:none; border-top:1px solid var(--border);">
+        <strong style="font-size:0.88rem;">ഈ സൂറത്തിലെ ആയത്തുകൾ (ഡിലീറ്റ് ചെയ്യാം):</strong>
+        <div class="list-box" id="admin-verse-list" style="margin-top:0.4rem;"></div>
       </div>
 
       <!-- 3. Create Part / Chapter -->
       <div class="card">
-        <h3 style="margin-bottom:0.9rem;">3. പുതിയ ഭാഗം (Part / Chapter) ചേർക്കുക</h3>
+        <h3 style="margin-bottom:0.8rem;">3. പുതിയ ഭാഗം (Part / Chapter) ചേർക്കുക</h3>
         <div class="form-group">
-          <label>ഭാഗത്തിന്റെ പേര് (ഉദാ: സൂറത്തുന്നാസ് - ഭാഗം 1)</label>
-          <input type="text" id="admin-chapter-title" class="form-control" placeholder="ഉദാ: സൂറത്തുന്നാസ് (ഭാഗം 1: ആയത്ത് 1-3)">
+          <label>ഭാഗത്തിന്റെ പേര്</label>
+          <input type="text" id="admin-chapter-title" class="form-control" placeholder="ഉദാ: സൂറത്തുന്നാസ് - ഭാഗം 1 (1–3)">
         </div>
         <div class="form-group">
           <label>സൂറത്ത് തിരഞ്ഞെടുക്കുക</label>
@@ -579,25 +626,25 @@
         </div>
         <div class="form-group">
           <label>ഈ ഭാഗത്ത് ഉൾപ്പെടുത്തേണ്ട ആയത്തുകൾ:</label>
-          <div id="admin-verse-checkboxes" style="max-height:140px; overflow-y:auto; border:1px solid var(--border); padding:0.6rem; border-radius:8px;"></div>
+          <div id="admin-verse-checkboxes" style="max-height:130px; overflow-y:auto; border:1px solid var(--border); padding:0.55rem; border-radius:8px;"></div>
         </div>
         <button class="btn-primary" onclick="createChapter()">+ പുതിയ ഭാഗം സേവ് ചെയ്യുക</button>
       </div>
 
-      <!-- 4. Manage Progression Stages & Backup -->
+      <!-- 4. Manage Parts, Clear All & JSON Backup -->
       <div class="card">
-        <h3 style="margin-bottom:0.9rem;">4. പഠന ഘട്ടങ്ങൾ & ഡാറ്റാ ബാക്കപ്പ്</h3>
-        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:0.7rem;">
-          ഏത് ഘട്ടം വരെയാണ് ഇപ്പോൾ പഠിപ്പിക്കുന്നത് എന്ന് തിരഞ്ഞെടുത്താൽ, ആ ഭാഗം <b>10x</b> ആയും അതിന് മുമ്പുള്ളവ കൃത്യമായ നിയമപ്രകാരം <b>Revision</b> ആയും സെറ്റ് ആകും.
+        <h3 style="margin-bottom:0.8rem;">4. ഭാഗങ്ങൾ നിയന്ത്രിക്കുക & ഡാറ്റ മായ്ക്കുക</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.6rem;">
+          ഡിഫോൾട്ട് ആയി വന്നവയും നിങ്ങൾ ചേർത്തവയും ഇവിടെ ഡിലീറ്റ് ചെയ്യാം.
         </p>
-        <div id="admin-chapter-list" style="max-height:240px; overflow-y:auto; margin-bottom:0.9rem;"></div>
+        <div class="list-box" id="admin-chapter-list"></div>
 
-        <hr style="margin:0.8rem 0; border:none; border-top:1px solid var(--border);">
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.6rem;">
           <button class="btn-sm" onclick="exportDataJSON()">⬇️ JSON ഡൗൺലോഡ്</button>
           <button class="btn-sm" onclick="document.getElementById('import-json-file').click()">⬆️ JSON അപ്‌ലോഡ്</button>
           <input type="file" id="import-json-file" accept=".json" class="hidden" onchange="importDataJSON(event)">
-          <button class="btn-sm" style="color:var(--danger);" onclick="resetToSampleData()">⚠️ സാമ്പിൾ ഡാറ്റ റീസെറ്റ്</button>
+          <button class="btn-sm btn-danger-sm" onclick="clearAllDataCompletely()">🗑️ എല്ലാം ഡിലീറ്റ് ചെയ്യുക (Clear All)</button>
+          <button class="btn-sm" onclick="restoreSampleData()">↺ സാമ്പിൾ ലോഡ് ചെയ്യുക</button>
         </div>
       </div>
 
@@ -606,13 +653,18 @@
 
 </div>
 
+<!-- YouTube IFrame Player API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+
 <script>
-  // ==================== SAMPLE DATA (Matching Fatiha & Nas 4-Stage Example) ====================
+  // ==================== SAMPLE DATA (Stages 1 to 4) ====================
   const DEFAULT_DATA = {
     surahs: [
       {
         id: 'surah-fatiha',
         name: 'സൂറത്തുൽ ഫാത്തിഹ (Al-Fatiha)',
+        ytVideoId: '',
+        ytUrl: '',
         videoUrl: '',
         verses: [
           { num: 1, start: 0, end: 4, text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
@@ -627,6 +679,8 @@
       {
         id: 'surah-nas',
         name: 'സൂറത്തുന്നാസ് (An-Nas)',
+        ytVideoId: '',
+        ytUrl: '',
         videoUrl: '',
         verses: [
           { num: 1, start: 0, end: 4, text: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ' },
@@ -638,129 +692,174 @@
         ]
       }
     ],
-    // Sequential lessons/parts in chronological order of teaching
     chapters: [
-      {
-        id: 'stage-1',
-        shortLabel: 'ഘട്ടം 1: ഫാത്തിഹ (ഭാഗം 1)',
-        title: 'സൂറത്തുൽ ഫാത്തിഹ - ഭാഗം 1 (ആയത്ത് 1–4)',
-        surahId: 'surah-fatiha',
-        verseNums: [1, 2, 3, 4]
-      },
-      {
-        id: 'stage-2',
-        shortLabel: 'ഘട്ടം 2: ഫാത്തിഹ (ഭാഗം 2)',
-        title: 'സൂറത്തുൽ ഫാത്തിഹ - ഭാഗം 2 (ആയത്ത് 5–7)',
-        surahId: 'surah-fatiha',
-        verseNums: [5, 6, 7]
-      },
-      {
-        id: 'stage-3',
-        shortLabel: 'ഘട്ടം 3: നാസ് (ഭാഗം 1)',
-        title: 'സൂറത്തുന്നാസ് - ഭാഗം 1 (ആയത്ത് 1–3)',
-        surahId: 'surah-nas',
-        verseNums: [1, 2, 3]
-      },
-      {
-        id: 'stage-4',
-        shortLabel: 'ഘട്ടം 4: നാസ് (ഭാഗം 2)',
-        title: 'സൂറത്തുന്നാസ് - ഭാഗം 2 (ആയത്ത് 4–6)',
-        surahId: 'surah-nas',
-        verseNums: [4, 5, 6]
-      }
+      { id: 'stage-1', shortLabel: 'ഘട്ടം 1: ഫാത്തിഹ (ഭാഗം 1)', title: 'സൂറത്തുൽ ഫാത്തിഹ - ഭാഗം 1 (ആയത്ത് 1–4)', surahId: 'surah-fatiha', verseNums: [1, 2, 3, 4] },
+      { id: 'stage-2', shortLabel: 'ഘട്ടം 2: ഫാത്തിഹ (ഭാഗം 2)', title: 'സൂറത്തുൽ ഫാത്തിഹ - ഭാഗം 2 (ആയത്ത് 5–7)', surahId: 'surah-fatiha', verseNums: [5, 6, 7] },
+      { id: 'stage-3', shortLabel: 'ഘട്ടം 3: നാസ് (ഭാഗം 1)', title: 'സൂറത്തുന്നാസ് - ഭാഗം 1 (ആയത്ത് 1–3)', surahId: 'surah-nas', verseNums: [1, 2, 3] },
+      { id: 'stage-4', shortLabel: 'ഘട്ടം 4: നാസ് (ഭാഗം 2)', title: 'സൂറത്തുന്നാസ് - ഭാഗം 2 (ആയത്ത് 4–6)', surahId: 'surah-nas', verseNums: [4, 5, 6] }
     ],
-    activeChapterIndex: 3 // Default to Stage 4 so user sees full revision rule in action
+    activeChapterIndex: 3
   };
 
-  let appData = JSON.parse(localStorage.getItem('quran_hifz_v2')) || DEFAULT_DATA;
+  function loadInitialData() {
+    if (localStorage.getItem('quran_hifz_final_cleared') === 'true') {
+      return { surahs: [], chapters: [], activeChapterIndex: 0 };
+    }
+    const saved = localStorage.getItem('quran_hifz_final_data');
+    if (saved) {
+      try { return JSON.parse(saved); } catch {}
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  let appData = loadInitialData();
+
+  // View & Flow State
+  let currentView = 'student'; // 'student' | 'admin'
+  let isStudentPreview = false;
+  let adminFlowMode = 'full-daily'; // Student panel ALWAYS uses 'full-daily' (10x + Revision)
 
   // Player Runtime State
-  let studyMode = 'full-daily'; // 'new-10x' | 'revision-only' | 'full-daily'
-  let playbackQueue = []; // Items: { phase: 'NEW_10X' | 'REVISION', groupLabel, surah, verse }
+  let playbackQueue = [];
   let currentIndex = 0;
   let isPlaying = false;
   let isWaitingForNext = false;
-  let autoPauseEnabled = true;
   let currentLoop = 1;
   const MAX_LOOPS = 10;
 
-  // Demo Timer Variables
+  // Timers & Players
   let demoInterval = null;
   let demoCurrentTime = 0;
+  let ytPollInterval = null;
+  let ytPlayer = null;
+  let ytReady = false;
+  let pendingYtLoad = null;
   let localBlobUrls = {};
 
   const videoEl = document.getElementById('quran-video');
   const demoEl = document.getElementById('demo-player');
+  const ytSlotEl = document.getElementById('yt-player-slot');
+  const sharedPlayerCard = document.getElementById('shared-player-card');
+  const studentHomeMount = document.getElementById('view-student');
+  const adminClassroomMount = document.getElementById('admin-classroom-player-mount');
 
-  function saveData() {
-    localStorage.setItem('quran_hifz_v2', JSON.stringify(appData));
-    renderStageSimulatorButtons();
-    renderAdminUI();
+  // Strict student link check (?view=student)
+  const urlParams = new URLSearchParams(window.location.search);
+  const isStrictStudentLink = urlParams.get('view') === 'student';
+  if (isStrictStudentLink) {
+    document.getElementById('header-nav-tabs').classList.add('hidden');
   }
 
-  // ==================== CORE REVISION ALGORITHM ====================
-  /**
-   * Implements the exact user rules up to activeChapterIndex:
-   * 1. New Lesson (10x): The chapter at activeChapterIndex.
-   * 2. Revision Queue:
-   *    - Let currentSurahId = chapters[activeChapterIndex].surahId.
-   *    - Previous parts of currentSurahId (chapters[0 .. activeChapterIndex-1] matching currentSurahId):
-   *      Note: If activeChapterIndex is the last part of currentSurahId (i.e. Surah is now complete),
-   *      include ALL parts of currentSurahId from start to end (Stage 4a).
-   *      If currentSurahId is still in progress (e.g., Stage 2), include the previously learned parts of currentSurahId (e.g., Fatiha Part 1).
-   *      If currentSurahId is just started (e.g., Stage 3, Nas Part 1), there are no prior parts of Nas yet.
-   *    - Previous Surahs (before currentSurahId, in reverse order of Surah completion, each Surah played from start to end):
-   *      e.g., in Stage 3 & Stage 4, Fatiha is played from Ayah 1 to 7!
-   */
+  // ==================== YOUTUBE IFRAME API ====================
+  function onYouTubeIframeAPIReady() {
+    ytPlayer = new YT.Player('yt-player-slot', {
+      height: '100%',
+      width: '100%',
+      videoId: '',
+      playerVars: {
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1,
+        controls: 0,
+        disablekb: 1
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          if (pendingYtLoad) {
+            const { videoId, start, autoStart } = pendingYtLoad;
+            pendingYtLoad = null;
+            cueAndSeekYouTube(videoId, start, autoStart);
+          }
+        },
+        onStateChange: (event) => {
+          if (event.data === YT.PlayerState.PLAYING) {
+            isPlaying = true;
+          } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+            if (!isWaitingForNext) {
+              isPlaying = false;
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function extractYouTubeId(url) {
+    if (!url) return '';
+    const trimmed = url.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    const patterns = [
+      /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+      /youtu\.be\/([a-zA-Z0-9_-]{11})/
+    ];
+    for (const p of patterns) {
+      const match = trimmed.match(p);
+      if (match && match[1]) return match[1];
+    }
+    return '';
+  }
+
+  function previewAutoEmbed() {
+    const raw = document.getElementById('admin-yt-url').value;
+    const vid = extractYouTubeId(raw);
+    const box = document.getElementById('yt-auto-preview');
+    if (vid) {
+      box.innerHTML = `
+        <div style="color:var(--primary-dark); font-weight:700; margin-bottom:0.35rem;">✅ ഓട്ടോ-എംബഡ് സജ്ജം (Video ID: ${vid})</div>
+        <iframe width="100%" height="145" style="border-radius:8px; border:0;"
+          src="https://www.youtube.com/embed/${vid}?playsinline=1" allowfullscreen></iframe>
+      `;
+    } else if (raw.trim()) {
+      box.innerHTML = `<span style="color:var(--danger);">⚠️ ശരിയായ YouTube ലിങ്ക് കണ്ടെത്താനായില്ല. ലിങ്ക് പരിശോധിക്കുക.</span>`;
+    } else {
+      box.innerHTML = `ലിങ്ക് നൽകുമ്പോൾ Video ID താനെ വേർതിരിച്ച് പ്രിവ്യൂ കാണിക്കും.`;
+    }
+  }
+
+  function saveData() {
+    localStorage.setItem('quran_hifz_final_cleared', 'false');
+    localStorage.setItem('quran_hifz_final_data', JSON.stringify(appData));
+    renderAdminUI();
+    updateStudentBanner();
+  }
+
+  // ==================== EXACT REVISION ALGORITHM ====================
   function buildQueuesForCurrentStage() {
     const activeIdx = Math.min(appData.activeChapterIndex, appData.chapters.length - 1);
-    if (activeIdx < 0) return { newItems: [], revItems: [], activeChap: null };
+    if (activeIdx < 0 || appData.chapters.length === 0) {
+      return { newItems: [], revItems: [], activeChap: null };
+    }
 
     const activeChap = appData.chapters[activeIdx];
     const priorChapters = appData.chapters.slice(0, activeIdx);
     const chaptersUpToNow = appData.chapters.slice(0, activeIdx + 1);
 
-    // 1. New Lesson Items (10x)
     const newItems = expandChapterToItems(activeChap, 'NEW_10X', `പുതിയ ഭാഗം (10x): ${activeChap.title}`);
-
-    // 2. Revision Items
     const revItems = [];
     const currentSurahId = activeChap.surahId;
     const currentSurah = appData.surahs.find(s => s.id === currentSurahId);
 
-    // Check verses learned so far in currentSurah
     const priorPartsOfCurrentSurah = priorChapters.filter(c => c.surahId === currentSurahId);
     const allPartsOfCurrentSurahSoFar = chaptersUpToNow.filter(c => c.surahId === currentSurahId);
 
-    // Total unique verses learned so far in currentSurah
     const versesLearnedInCurrentSurah = new Set();
     allPartsOfCurrentSurahSoFar.forEach(c => c.verseNums.forEach(v => versesLearnedInCurrentSurah.add(v)));
 
-    const isCurrentSurahCompleted = currentSurah && versesLearnedInCurrentSurah.size >= currentSurah.verses.length;
+    const isCurrentSurahCompleted = currentSurah && currentSurah.verses.length > 0 && versesLearnedInCurrentSurah.size >= currentSurah.verses.length;
 
     if (priorPartsOfCurrentSurah.length > 0) {
       if (isCurrentSurahCompleted) {
-        // Rule 4(a): Current Surah just finished -> Revise the ENTIRE current Surah from start to end!
         allPartsOfCurrentSurahSoFar.forEach(chap => {
-          revItems.push(...expandChapterToItems(
-            chap,
-            'REVISION',
-            `റിവിഷൻ (നിലവിലെ സൂറത്ത് മുഴുവൻ): ${currentSurah.name}`
-          ));
+          revItems.push(...expandChapterToItems(chap, 'REVISION', `റിവിഷൻ (നിലവിലെ സൂറത്ത് മുഴുവൻ): ${currentSurah.name}`));
         });
       } else {
-        // Rule 2: Still midway through current Surah -> Revise previously learned parts of this Surah
         priorPartsOfCurrentSurah.forEach(chap => {
-          revItems.push(...expandChapterToItems(
-            chap,
-            'REVISION',
-            `റിവിഷൻ (മുൻ ഭാഗം): ${chap.title}`
-          ));
+          revItems.push(...expandChapterToItems(chap, 'REVISION', `റിവിഷൻ (മുൻ ഭാഗം): ${chap.title}`));
         });
       }
     }
 
-    // Rule 3 & 4(b): Previous Surahs (excluding currentSurahId), most recent Surah first, each Surah from START to END
     const seenSurahIds = [];
     for (let i = priorChapters.length - 1; i >= 0; i--) {
       const sId = priorChapters[i].surahId;
@@ -773,11 +872,7 @@
       const sObj = appData.surahs.find(s => s.id === sId);
       const partsOfThisSurah = priorChapters.filter(c => c.surahId === sId);
       partsOfThisSurah.forEach(chap => {
-        revItems.push(...expandChapterToItems(
-          chap,
-          'REVISION',
-          `റിവിഷൻ (മുൻ സൂറത്ത് - ആദ്യം മുതൽ അവസാനം വരെ): ${sObj ? sObj.name : chap.title}`
-        ));
+        revItems.push(...expandChapterToItems(chap, 'REVISION', `റിവിഷൻ (${sObj ? sObj.name : chap.title} - ആദ്യം മുതൽ അവസാനം വരെ)`));
       });
     });
 
@@ -791,46 +886,71 @@
     chap.verseNums.forEach(vNum => {
       const verse = surah.verses.find(v => v.num === vNum);
       if (verse) {
-        items.push({
-          phase,
-          groupLabel,
-          chapterTitle: chap.title,
-          surah,
-          verse
-        });
+        items.push({ phase, groupLabel, chapterTitle: chap.title, surah, verse });
       }
     });
     return items;
   }
 
-  // ==================== STAGE SIMULATOR & MODE SWITCHING ====================
-  function renderStageSimulatorButtons() {
-    const container = document.getElementById('stage-buttons-container');
-    container.innerHTML = '';
-    appData.chapters.forEach((chap, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'stage-btn' + (idx === appData.activeChapterIndex ? ' active' : '');
-      btn.innerText = chap.shortLabel || `ഘട്ടം ${idx + 1}: ${chap.title}`;
-      btn.onclick = () => {
-        appData.activeChapterIndex = idx;
-        saveData();
-        selectStudyMode(studyMode);
-      };
-      container.appendChild(btn);
-    });
+  // ==================== VIEW SWITCHING (STUDENT vs ADMIN) ====================
+  function switchView(view, fromPreview = false) {
+    pausePlayback();
+    currentView = view;
+    isStudentPreview = fromPreview;
+
+    if (view === 'student') {
+      document.getElementById('view-student').classList.remove('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('tab-student-btn').classList.add('active');
+      document.getElementById('tab-admin-btn').classList.remove('active');
+
+      // Mount player card inside Student view
+      if (sharedPlayerCard.parentElement !== studentHomeMount) {
+        studentHomeMount.appendChild(sharedPlayerCard);
+      }
+
+      document.getElementById('admin-preview-banner').classList.toggle('hidden', !isStudentPreview);
+      updateStudentBanner();
+      // Student Panel ALWAYS runs Home Practice (10x + Revision)
+      loadQueueForMode('full-daily');
+    } else if (!isStrictStudentLink) {
+      document.getElementById('view-student').classList.add('hidden');
+      document.getElementById('view-admin').classList.remove('hidden');
+      document.getElementById('tab-student-btn').classList.remove('active');
+      document.getElementById('tab-admin-btn').classList.add('active');
+
+      // Mount player card inside Admin view for classroom flow testing
+      if (sharedPlayerCard.parentElement !== adminClassroomMount) {
+        adminClassroomMount.appendChild(sharedPlayerCard);
+      }
+
+      renderAdminUI();
+      loadQueueForMode(adminFlowMode);
+    }
   }
 
-  function selectStudyMode(mode) {
+  function openStudentPreview() {
+    switchView('student', true);
+  }
+
+  function setAdminClassroomMode(mode) {
+    adminFlowMode = mode;
+    document.querySelectorAll('#admin-flow-buttons .mode-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+    loadQueueForMode(mode);
+  }
+
+  function updateStudentBanner() {
+    const activeIdx = Math.min(appData.activeChapterIndex, appData.chapters.length - 1);
+    const chap = activeIdx >= 0 ? appData.chapters[activeIdx] : null;
+    document.getElementById('student-active-lesson-label').innerText =
+      chap ? `ഇന്നത്തെ പാഠം: ${chap.title}` : 'പാഠഭാഗങ്ങളൊന്നും സെറ്റ് ചെയ്തിട്ടില്ല';
+  }
+
+  function loadQueueForMode(mode) {
     pausePlayback();
-    studyMode = mode;
-
-    document.querySelectorAll('.flow-card').forEach(c => c.classList.remove('active'));
-    document.getElementById(`mode-${mode}`).classList.add('active');
-
-    const { newItems, revItems, activeChap } = buildQueuesForCurrentStage();
-    if (activeChap) {
-      document.getElementById('card-new-title').innerText = `പുതിയ ഭാഗം: ${activeChap.title}`;
-    }
+    const { newItems, revItems } = buildQueuesForCurrentStage();
 
     playbackQueue = [];
     currentIndex = 0;
@@ -839,46 +959,41 @@
 
     if (mode === 'new-10x') {
       playbackQueue = [...newItems];
-      document.getElementById('queue-title').innerText = 'പുതിയ ഭാഗം (10x ആവർത്തനം)';
-      document.getElementById('queue-desc').innerText = '1/10 മുതൽ 10/10 വരെ ആവർത്തിക്കും';
     } else if (mode === 'revision-only') {
       playbackQueue = [...revItems];
-      document.getElementById('queue-title').innerText = 'റിവിഷൻ ക്രമം (Next ബട്ടൺ സഹിതം)';
-      document.getElementById('queue-desc').innerText = revItems.length ? 'ഓരോ ആയത്തിലും Pause ആകും' : 'ഈ ഘട്ടത്തിൽ മുമ്പ് പഠിച്ച റിവിഷൻ ഭാഗങ്ങൾ ഇല്ല';
     } else {
-      // full-daily: New 10x first, followed automatically by Revision
+      // Home Practice / Full Daily: New 10x first, then Revision
       playbackQueue = [...newItems, ...revItems];
-      document.getElementById('queue-title').innerText = 'സമ്പൂർണ്ണ പഠന ക്രമം (10x + റിവിഷൻ)';
-      document.getElementById('queue-desc').innerText = 'പുതിയ ഭാഗം 10x കഴിഞ്ഞാലുടൻ റിവിഷൻ തുടങ്ങും';
     }
 
-    renderQueueUI();
     prepareCurrentItem(false);
   }
 
-  // ==================== PLAYBACK & AUTO-PAUSE ENGINE ====================
+  // ==================== PLAYBACK & AD-SAFE ENGINE ====================
   function prepareCurrentItem(autoStart = false) {
+    stopAllTimers();
     const nextBtn = document.getElementById('btn-next-ayah');
     nextBtn.classList.remove('pulse');
     isWaitingForNext = false;
 
     if (playbackQueue.length === 0) {
-      document.getElementById('current-status-text').innerText = 'ഈ മോഡിൽ ആയത്തുകൾ ഒന്നും ഇല്ല (ഘട്ടം 1-ൽ റിവിഷൻ ഉണ്ടാകില്ല)';
-      document.getElementById('current-chapter-subtitle').innerText = 'മറ്റൊരു ഘട്ടമോ മോഡോ തിരഞ്ഞെടുക്കുക';
+      ytSlotEl.classList.add('hidden');
+      videoEl.classList.add('hidden');
+      demoEl.classList.remove('hidden');
+      document.getElementById('current-status-text').innerText = 'ഈ ഭാഗത്ത് ആയത്തുകൾ ലഭ്യമല്ല';
+      document.getElementById('current-chapter-subtitle').innerText = '';
       document.getElementById('loop-badge').classList.add('hidden');
       document.getElementById('rev-badge').classList.add('hidden');
       return;
     }
 
     const item = playbackQueue[currentIndex];
-    const videoSrc = localBlobUrls[item.surah.id] || item.surah.videoUrl;
+    const ytId = item.surah.ytVideoId || extractYouTubeId(item.surah.ytUrl);
+    const localVideoSrc = localBlobUrls[item.surah.id] || item.surah.videoUrl;
 
-    document.getElementById('current-status-text').innerText =
-      `${item.surah.name} — ആയത്ത് ${item.verse.num}`;
-    document.getElementById('current-chapter-subtitle').innerText =
-      `${item.groupLabel} (${currentIndex + 1} / ${playbackQueue.length})`;
+    document.getElementById('current-status-text').innerText = `${item.surah.name} — ആയത്ത് ${item.verse.num}`;
+    document.getElementById('current-chapter-subtitle').innerText = `${item.groupLabel} (${currentIndex + 1} / ${playbackQueue.length})`;
 
-    // Toggle 10x badge vs Revision badge
     if (item.phase === 'NEW_10X') {
       document.getElementById('loop-badge').classList.remove('hidden');
       document.getElementById('rev-badge').classList.add('hidden');
@@ -888,20 +1003,33 @@
       document.getElementById('rev-badge').classList.remove('hidden');
     }
 
-    renderQueueUI();
-
-    if (videoSrc) {
+    if (ytId) {
       demoEl.classList.add('hidden');
+      videoEl.classList.add('hidden');
+      ytSlotEl.classList.remove('hidden');
+
+      if (!ytReady || !ytPlayer || typeof ytPlayer.loadVideoById !== 'function') {
+        pendingYtLoad = { videoId: ytId, start: item.verse.start, autoStart };
+      } else {
+        cueAndSeekYouTube(ytId, item.verse.start, autoStart);
+      }
+      startYouTubeAdSafeWatcher(item.verse);
+    } else if (localVideoSrc) {
+      demoEl.classList.add('hidden');
+      ytSlotEl.classList.add('hidden');
       videoEl.classList.remove('hidden');
+
       if (videoEl.getAttribute('data-surah') !== item.surah.id) {
-        videoEl.src = videoSrc;
+        videoEl.src = localVideoSrc;
         videoEl.setAttribute('data-surah', item.surah.id);
       }
       videoEl.currentTime = item.verse.start;
       if (autoStart) startPlayback();
     } else {
+      ytSlotEl.classList.add('hidden');
       videoEl.classList.add('hidden');
       demoEl.classList.remove('hidden');
+
       demoCurrentTime = item.verse.start;
       document.getElementById('demo-surah-label').innerText = `${item.surah.name} • ആയത്ത് ${item.verse.num}`;
       document.getElementById('demo-arabic-text').innerText = item.verse.text || `آية رقم ${item.verse.num}`;
@@ -910,19 +1038,67 @@
     }
   }
 
+  function cueAndSeekYouTube(videoId, startSec, autoStart) {
+    const currentLoadedId = ytPlayer.getVideoData ? ytPlayer.getVideoData().video_id : '';
+    if (currentLoadedId !== videoId) {
+      if (autoStart) {
+        ytPlayer.loadVideoById({ videoId, startSeconds: startSec });
+      } else {
+        ytPlayer.cueVideoById({ videoId, startSeconds: startSec });
+      }
+    } else {
+      ytPlayer.seekTo(startSec, true);
+      if (autoStart) ytPlayer.playVideo();
+    }
+  }
+
+  // Ad-Safe Timestamp Watcher: Checks end time ONLY when YT.PlayerState.PLAYING === 1
+  function startYouTubeAdSafeWatcher(verse) {
+    clearInterval(ytPollInterval);
+    let wasNotPlaying = false;
+
+    ytPollInterval = setInterval(() => {
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
+      const state = ytPlayer.getPlayerState();
+
+      if (state === YT.PlayerState.PLAYING) {
+        const now = ytPlayer.getCurrentTime();
+        if (wasNotPlaying && (now < verse.start - 0.5 || now > verse.end + 1)) {
+          ytPlayer.seekTo(verse.start, true);
+          wasNotPlaying = false;
+          return;
+        }
+        wasNotPlaying = false;
+
+        if (now >= verse.end) {
+          onVerseEndReached();
+        }
+      } else {
+        // Ad running, buffering, paused, or unstarted -> do NOT trigger auto-pause
+        wasNotPlaying = true;
+      }
+    }, 150);
+  }
+
   function startPlayback() {
     if (playbackQueue.length === 0) return;
     const item = playbackQueue[currentIndex];
-    const videoSrc = localBlobUrls[item.surah.id] || item.surah.videoUrl;
+    const ytId = item.surah.ytVideoId || extractYouTubeId(item.surah.ytUrl);
+    const localVideoSrc = localBlobUrls[item.surah.id] || item.surah.videoUrl;
+
     isPlaying = true;
     isWaitingForNext = false;
     document.getElementById('btn-next-ayah').classList.remove('pulse');
-    document.getElementById('btn-play-pause').innerHTML = '⏸️ Pause';
 
-    if (videoSrc) {
+    if (ytId && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+      ytPlayer.seekTo(item.verse.start, true);
+      ytPlayer.playVideo();
+    } else if (localVideoSrc) {
+      videoEl.currentTime = item.verse.start;
       videoEl.play();
     } else {
       clearInterval(demoInterval);
+      demoCurrentTime = item.verse.start;
       demoInterval = setInterval(() => {
         demoCurrentTime += 0.1;
         updateDemoTimerUI(demoCurrentTime, item.verse.end);
@@ -933,22 +1109,17 @@
     }
   }
 
-  function pausePlayback() {
-    isPlaying = false;
-    document.getElementById('btn-play-pause').innerHTML = '▶️ Play';
-    videoEl.pause();
+  function stopAllTimers() {
     clearInterval(demoInterval);
+    clearInterval(ytPollInterval);
   }
 
-  function togglePlayPause() {
-    if (isPlaying) {
-      pausePlayback();
-    } else {
-      if (isWaitingForNext) {
-        replayCurrentAyah();
-      } else {
-        startPlayback();
-      }
+  function pausePlayback() {
+    isPlaying = false;
+    stopAllTimers();
+    videoEl.pause();
+    if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+      try { ytPlayer.pauseVideo(); } catch {}
     }
   }
 
@@ -961,55 +1132,55 @@
   });
 
   function onVerseEndReached() {
-    if (autoPauseEnabled) {
-      pausePlayback();
-      isWaitingForNext = true;
-      const item = playbackQueue[currentIndex];
-      document.getElementById('current-status-text').innerText =
-        `⏸️ ആയത്ത് ${item.verse.num} കഴിഞ്ഞു — തുടരാൻ "NEXT" അമർത്തുക`;
-      document.getElementById('btn-next-ayah').classList.add('pulse');
-    } else {
-      handleNextButton();
-    }
+    pausePlayback();
+    isWaitingForNext = true;
+    const item = playbackQueue[currentIndex];
+    document.getElementById('current-status-text').innerText =
+      `⏸️ ആയത്ത് ${item.verse.num} കഴിഞ്ഞു — തുടരാൻ "NEXT ആയത്ത്" അമർത്തുക`;
+    document.getElementById('btn-next-ayah').classList.add('pulse');
   }
 
+  // ==================== STUDENT BUTTON HANDLERS ====================
   function handleNextButton() {
     if (playbackQueue.length === 0) return;
 
+    if (!isPlaying && !isWaitingForNext && currentIndex === 0 && currentLoop === 1) {
+      const item = playbackQueue[0];
+      const ytId = item.surah.ytVideoId || extractYouTubeId(item.surah.ytUrl);
+      const localSrc = localBlobUrls[item.surah.id] || item.surah.videoUrl;
+      const atStart = ytId ? true : (localSrc ? videoEl.currentTime <= item.verse.start + 0.1 : demoCurrentTime <= item.verse.start + 0.1);
+      if (atStart) {
+        prepareCurrentItem(true);
+        return;
+      }
+    }
+
     const currentItem = playbackQueue[currentIndex];
 
-    // Check if we are in the NEW_10X block
     if (currentItem.phase === 'NEW_10X') {
-      // Find last index of NEW_10X block
       let lastNewIdx = currentIndex;
       while (lastNewIdx + 1 < playbackQueue.length && playbackQueue[lastNewIdx + 1].phase === 'NEW_10X') {
         lastNewIdx++;
       }
 
       if (currentIndex < lastNewIdx) {
-        // Still within the current pass of the new chapter
         currentIndex++;
         prepareCurrentItem(true);
       } else {
-        // Reached the end of one pass of the new chapter
         if (currentLoop < MAX_LOOPS) {
           currentLoop++;
-          currentIndex = 0; // Restart NEW_10X block from its first verse
+          currentIndex = 0;
+          prepareCurrentItem(true);
+        } else if (lastNewIdx + 1 < playbackQueue.length) {
+          currentIndex = lastNewIdx + 1;
           prepareCurrentItem(true);
         } else {
-          // Completed all 10 loops! Move to Revision if available
-          if (lastNewIdx + 1 < playbackQueue.length) {
-            currentIndex = lastNewIdx + 1;
-            prepareCurrentItem(true);
-          } else {
-            pausePlayback();
-            document.getElementById('btn-next-ayah').classList.remove('pulse');
-            document.getElementById('current-status-text').innerText = '🎉 10/10 ആവർത്തനം പൂർത്തിയായി!';
-          }
+          pausePlayback();
+          document.getElementById('btn-next-ayah').classList.remove('pulse');
+          document.getElementById('current-status-text').innerText = '🎉 10/10 ആവർത്തനം പൂർത്തിയായി!';
         }
       }
     } else {
-      // In REVISION phase: sequential one-by-one with Next button
       if (currentIndex < playbackQueue.length - 1) {
         currentIndex++;
         prepareCurrentItem(true);
@@ -1021,88 +1192,74 @@
     }
   }
 
-  function replayCurrentAyah() {
+  function handlePreviousButton() {
+    if (playbackQueue.length === 0) return;
+    if (currentIndex > 0) {
+      currentIndex--;
+    } else if (currentLoop > 1) {
+      currentLoop--;
+      let lastNewIdx = 0;
+      while (lastNewIdx + 1 < playbackQueue.length && playbackQueue[lastNewIdx + 1].phase === 'NEW_10X') {
+        lastNewIdx++;
+      }
+      currentIndex = lastNewIdx;
+    }
     prepareCurrentItem(true);
   }
 
-  function resetSession() {
-    pausePlayback();
-    currentIndex = 0;
-    currentLoop = 1;
-    prepareCurrentItem(false);
-  }
-
-  function toggleAutoPause() {
-    autoPauseEnabled = !autoPauseEnabled;
-    const btnAuto = document.getElementById('btn-toggle-autopause');
-    btnAuto.innerText = `⏸️ Auto-Pause at End: ${autoPauseEnabled ? 'ON' : 'OFF'}`;
-    btnAuto.classList.toggle('active-toggle', autoPauseEnabled);
+  function replayCurrentAyah() {
+    if (playbackQueue.length === 0) return;
+    prepareCurrentItem(true);
   }
 
   function updateDemoTimerUI(curr, end) {
-    document.getElementById('demo-time-display').innerText =
-      `${curr.toFixed(1)}s / ${end.toFixed(1)}s`;
-  }
-
-  function renderQueueUI() {
-    const listEl = document.getElementById('ayah-queue-list');
-    listEl.innerHTML = '';
-
-    if (playbackQueue.length === 0) {
-      listEl.innerHTML = '<div style="padding:1rem; color:var(--muted); text-align:center;">ഈ ഘട്ടത്തിൽ റിവിഷൻ ഭാഗങ്ങൾ ഇല്ല.</div>';
-      return;
-    }
-
-    let lastGroup = '';
-    playbackQueue.forEach((item, idx) => {
-      if (item.groupLabel !== lastGroup) {
-        lastGroup = item.groupLabel;
-        const headerDiv = document.createElement('div');
-        headerDiv.className = 'section-divider' + (item.phase === 'REVISION' ? ' rev-div' : '');
-        headerDiv.innerText = item.groupLabel;
-        listEl.appendChild(headerDiv);
-      }
-
-      const div = document.createElement('div');
-      div.className = 'ayah-item'
-        + (idx === currentIndex ? ' current' : '')
-        + (item.phase === 'REVISION' ? ' is-rev' : '')
-        + (idx < currentIndex ? ' done' : '');
-      div.onclick = () => {
-        currentIndex = idx;
-        prepareCurrentItem(true);
-      };
-      div.innerHTML = `
-        <div>
-          <div class="ayah-title">${item.surah.name} — ആയത്ത് ${item.verse.num}</div>
-          <div class="ayah-meta">സമയം: ${item.verse.start}s – ${item.verse.end}s ${item.verse.text ? '• ' + item.verse.text : ''}</div>
-        </div>
-        <div style="font-weight:800; color:${item.phase === 'REVISION' ? 'var(--rev-color)' : 'var(--primary)'};">
-          ${idx === currentIndex ? '▶ ഇപ്പോൾ' : (idx < currentIndex ? '✓' : 'Play')}
-        </div>
-      `;
-      listEl.appendChild(div);
-    });
+    document.getElementById('demo-time-display').innerText = `${curr.toFixed(1)}s / ${end.toFixed(1)}s`;
   }
 
   // ==================== ADMIN PANEL FUNCTIONS ====================
-  function switchTab(tab) {
-    pausePlayback();
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    if (tab === 'classroom') {
-      document.getElementById('view-classroom').classList.remove('hidden');
-      document.getElementById('view-admin').classList.add('hidden');
-      document.querySelectorAll('.nav-btn')[0].classList.add('active');
-      selectStudyMode(studyMode);
-    } else {
-      document.getElementById('view-classroom').classList.add('hidden');
-      document.getElementById('view-admin').classList.remove('hidden');
-      document.querySelectorAll('.nav-btn')[1].classList.add('active');
-      renderAdminUI();
+  function renderStageButtons() {
+    const container = document.getElementById('stage-buttons-container');
+    container.innerHTML = '';
+    if (appData.chapters.length === 0) {
+      container.innerHTML = '<span style="font-size:0.82rem; color:var(--muted);">ഭാഗങ്ങളൊന്നും നിലവിലില്ല.</span>';
+      return;
     }
+    appData.chapters.forEach((chap, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'stage-btn' + (idx === appData.activeChapterIndex ? ' active' : '');
+      btn.innerText = chap.shortLabel || `ഘട്ടം ${idx + 1}: ${chap.title}`;
+      btn.onclick = () => {
+        appData.activeChapterIndex = idx;
+        saveData();
+        loadQueueForMode(adminFlowMode);
+      };
+      container.appendChild(btn);
+    });
   }
 
   function renderAdminUI() {
+    renderStageButtons();
+
+    const surahListEl = document.getElementById('admin-surah-list');
+    surahListEl.innerHTML = '';
+    if (appData.surahs.length === 0) {
+      surahListEl.innerHTML = '<div style="padding:0.5rem; color:var(--muted);">സൂറത്തുകൾ ഒന്നും ഇല്ല.</div>';
+    } else {
+      appData.surahs.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'manage-row';
+        const mediaTag = s.ytVideoId ? `YouTube (${s.ytVideoId})` : (localBlobUrls[s.id] ? 'Local MP4' : 'Demo');
+        row.innerHTML = `
+          <div>
+            <strong>${s.name}</strong>
+            <div style="font-size:0.76rem; color:var(--muted);">${s.verses.length} ആയത്തുകൾ • ${mediaTag}</div>
+          </div>
+          <button class="tag-btn del" onclick="deleteSurah('${s.id}')">ഡിലീറ്റ്</button>
+        `;
+        surahListEl.appendChild(row);
+      });
+    }
+
     const surahSelects = [
       document.getElementById('admin-verse-surah'),
       document.getElementById('admin-chapter-surah')
@@ -1116,30 +1273,81 @@
         opt.innerText = `${s.name} (${s.verses.length} ആയത്തുകൾ)`;
         sel.appendChild(opt);
       });
-      if (prev) sel.value = prev;
+      if (prev && appData.surahs.some(s => s.id === prev)) sel.value = prev;
     });
 
+    onAdminVerseSurahChange();
     renderAdminVerseCheckboxes();
 
     const chapList = document.getElementById('admin-chapter-list');
     chapList.innerHTML = '';
-    appData.chapters.forEach((chap, idx) => {
-      const isCurrentStage = idx === appData.activeChapterIndex;
-      const div = document.createElement('div');
-      div.className = 'chapter-manage-item';
-      div.innerHTML = `
+    if (appData.chapters.length === 0) {
+      chapList.innerHTML = '<div style="padding:0.5rem; color:var(--muted);">ഭാഗങ്ങൾ ഒന്നും ഇല്ല.</div>';
+    } else {
+      appData.chapters.forEach((chap, idx) => {
+        const isCurrentStage = idx === appData.activeChapterIndex;
+        const div = document.createElement('div');
+        div.className = 'manage-row';
+        div.innerHTML = `
+          <div>
+            <strong>${idx + 1}. ${chap.title}</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">ആയത്തുകൾ: ${chap.verseNums.join(', ')}</div>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button class="tag-btn ${isCurrentStage ? 'selected' : ''}" onclick="setActiveStage(${idx})">
+              ${isCurrentStage ? '★ ഇന്നത്തെ' : 'സെറ്റ്'}
+            </button>
+            <button class="tag-btn del" onclick="deleteChapter(${idx})">ഡിലീറ്റ്</button>
+          </div>
+        `;
+        chapList.appendChild(div);
+      });
+    }
+  }
+
+  function onAdminVerseSurahChange() {
+    renderAdminVerseList();
+    const surahId = document.getElementById('admin-verse-surah').value;
+    const helper = document.getElementById('admin-mp4-helper');
+    const prevVid = document.getElementById('admin-preview-video');
+    if (surahId && localBlobUrls[surahId]) {
+      helper.classList.remove('hidden');
+      prevVid.src = localBlobUrls[surahId];
+    } else {
+      helper.classList.add('hidden');
+      prevVid.removeAttribute('src');
+    }
+  }
+
+  const adminPrevVid = document.getElementById('admin-preview-video');
+  adminPrevVid.addEventListener('timeupdate', () => {
+    document.getElementById('admin-live-sec').innerText = adminPrevVid.currentTime.toFixed(1) + 's';
+  });
+  function markAdminTime(type) {
+    const val = adminPrevVid.currentTime.toFixed(1);
+    document.getElementById(type === 'start' ? 'admin-start-sec' : 'admin-end-sec').value = val;
+  }
+
+  function renderAdminVerseList() {
+    const surahId = document.getElementById('admin-verse-surah').value;
+    const listEl = document.getElementById('admin-verse-list');
+    listEl.innerHTML = '';
+    const surah = appData.surahs.find(s => s.id === surahId);
+    if (!surah || surah.verses.length === 0) {
+      listEl.innerHTML = '<div style="padding:0.5rem; color:var(--muted);">ആയത്തുകൾ ചേർത്തിട്ടില്ല.</div>';
+      return;
+    }
+    surah.verses.forEach(v => {
+      const row = document.createElement('div');
+      row.className = 'manage-row';
+      row.innerHTML = `
         <div>
-          <strong>${idx + 1}. ${chap.title}</strong>
-          <div style="font-size:0.8rem; color:var(--muted);">ആയത്തുകൾ: ${chap.verseNums.join(', ')}</div>
+          <strong>ആയത്ത് ${v.num}</strong> (${v.start}s – ${v.end}s)
+          ${v.text ? `<div style="font-size:0.78rem; color:var(--muted);">${v.text}</div>` : ''}
         </div>
-        <div style="display:flex; gap:0.4rem;">
-          <button class="tag-btn ${isCurrentStage ? 'selected' : ''}" onclick="setActiveStage(${idx})">
-            ${isCurrentStage ? '★ ഇന്നത്തെ ഘട്ടം' : 'ഇന്നത്തേതാക്കുക'}
-          </button>
-          <button class="tag-btn" style="color:var(--danger);" onclick="deleteChapter(${idx})">🗑️</button>
-        </div>
+        <button class="tag-btn del" onclick="deleteVerse('${surah.id}', ${v.num})">ഡിലീറ്റ്</button>
       `;
-      chapList.appendChild(div);
+      listEl.appendChild(row);
     });
   }
 
@@ -1148,12 +1356,15 @@
     const surah = appData.surahs.find(s => s.id === surahId);
     const box = document.getElementById('admin-verse-checkboxes');
     box.innerHTML = '';
-    if (!surah) return;
+    if (!surah || surah.verses.length === 0) {
+      box.innerHTML = '<span style="font-size:0.82rem; color:var(--muted);">ആദ്യം സൂറത്തിന്റെ ആയത്തുകൾ ചേർക്കുക.</span>';
+      return;
+    }
 
     surah.verses.forEach(v => {
       const label = document.createElement('label');
       label.style.display = 'block';
-      label.style.marginBottom = '0.35rem';
+      label.style.marginBottom = '0.3rem';
       label.style.fontWeight = 'normal';
       label.innerHTML = `
         <input type="checkbox" value="${v.num}" checked> 
@@ -1166,33 +1377,48 @@
   function handleLocalVideoUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
-    const url = URL.createObjectURL(file);
-    document.getElementById('admin-video-url').value = file.name;
-    document.getElementById('admin-video-url').dataset.blobUrl = url;
+    document.getElementById('admin-video-file').dataset.blobUrl = URL.createObjectURL(file);
   }
 
   function addSurah() {
     const name = document.getElementById('admin-surah-name').value.trim();
-    const urlInput = document.getElementById('admin-video-url');
+    const ytRaw = document.getElementById('admin-yt-url').value.trim();
+    const ytId = extractYouTubeId(ytRaw);
+    const fileInput = document.getElementById('admin-video-file');
+
     if (!name) return alert('സൂറത്തിന്റെ പേര് നൽകുക!');
+    if (ytRaw && !ytId) return alert('ശരിയായ YouTube ലിങ്ക് നൽകുക (അല്ലെങ്കിൽ ഒഴിച്ചിടുക)!');
 
     const id = 'surah-' + Date.now();
-    if (urlInput.dataset.blobUrl) {
-      localBlobUrls[id] = urlInput.dataset.blobUrl;
+    if (fileInput.dataset.blobUrl) {
+      localBlobUrls[id] = fileInput.dataset.blobUrl;
     }
 
     appData.surahs.push({
       id,
       name,
-      videoUrl: urlInput.dataset.blobUrl ? '' : urlInput.value.trim(),
+      ytVideoId: ytId,
+      ytUrl: ytRaw,
+      videoUrl: '',
       verses: []
     });
 
     document.getElementById('admin-surah-name').value = '';
-    urlInput.value = '';
-    delete urlInput.dataset.blobUrl;
+    document.getElementById('admin-yt-url').value = '';
+    fileInput.value = '';
+    delete fileInput.dataset.blobUrl;
+    previewAutoEmbed();
     saveData();
     alert('സൂറത്ത് സേവ് ചെയ്തു!');
+  }
+
+  function deleteSurah(surahId) {
+    if (!confirm('ഈ സൂറത്തും അതുമായി ബന്ധപ്പെട്ട ഭാഗങ്ങളും ഡിലീറ്റ് ചെയ്യണമോ?')) return;
+    appData.surahs = appData.surahs.filter(s => s.id !== surahId);
+    appData.chapters = appData.chapters.filter(c => c.surahId !== surahId);
+    appData.activeChapterIndex = Math.max(0, Math.min(appData.activeChapterIndex, appData.chapters.length - 1));
+    saveData();
+    loadQueueForMode(adminFlowMode);
   }
 
   function addVerseTimestamp() {
@@ -1207,6 +1433,8 @@
     }
 
     const surah = appData.surahs.find(s => s.id === surahId);
+    if (!surah) return;
+
     const existingIdx = surah.verses.findIndex(v => v.num === num);
     const verseObj = { num, start, end, text };
 
@@ -1223,7 +1451,13 @@
     document.getElementById('admin-ayah-text').value = '';
 
     saveData();
-    alert(`ആയത്ത് ${num} ടൈംസ്റ്റാമ്പ് സേവ് ചെയ്തു!`);
+  }
+
+  function deleteVerse(surahId, ayahNum) {
+    const surah = appData.surahs.find(s => s.id === surahId);
+    if (!surah) return;
+    surah.verses = surah.verses.filter(v => v.num !== ayahNum);
+    saveData();
   }
 
   function createChapter() {
@@ -1247,26 +1481,47 @@
 
     document.getElementById('admin-chapter-title').value = '';
     saveData();
+    loadQueueForMode(adminFlowMode);
     alert('പുതിയ ഭാഗം ചേർത്തു & ഇന്നത്തെ ഘട്ടമായി സെറ്റ് ചെയ്തു!');
   }
 
   function setActiveStage(idx) {
     appData.activeChapterIndex = idx;
     saveData();
+    loadQueueForMode(adminFlowMode);
   }
 
   function deleteChapter(idx) {
-    if (!confirm('ഈ ഭാഗം ഒഴിവാക്കണമോ?')) return;
+    if (!confirm('ഈ ഭാഗം ഡിലീറ്റ് ചെയ്യണമോ?')) return;
     appData.chapters.splice(idx, 1);
-    appData.activeChapterIndex = Math.max(0, appData.chapters.length - 1);
+    appData.activeChapterIndex = Math.max(0, Math.min(appData.activeChapterIndex, appData.chapters.length - 1));
     saveData();
+    loadQueueForMode(adminFlowMode);
+  }
+
+  function clearAllDataCompletely() {
+    if (!confirm('ഡിഫോൾട്ട് ഉൾപ്പെടെ എല്ലാ സൂറത്തുകളും ഭാഗങ്ങളും ടൈംസ്റ്റാമ്പുകളും പൂർണ്ണമായി ഡിലീറ്റ് ചെയ്യണമോ?')) return;
+    appData = { surahs: [], chapters: [], activeChapterIndex: 0 };
+    localStorage.setItem('quran_hifz_final_data', JSON.stringify(appData));
+    localStorage.setItem('quran_hifz_final_cleared', 'true');
+    renderAdminUI();
+    updateStudentBanner();
+    loadQueueForMode(adminFlowMode);
+  }
+
+  function restoreSampleData() {
+    if (!confirm('സാമ്പിൾ ഡാറ്റ വീണ്ടും ലോഡ് ചെയ്യണമോ?')) return;
+    localStorage.setItem('quran_hifz_final_cleared', 'false');
+    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    saveData();
+    loadQueueForMode(adminFlowMode);
   }
 
   function exportDataJSON() {
     const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'quran-hifz-revision-data.json';
+    a.download = 'quran-hifz-data.json';
     a.click();
   }
 
@@ -1278,6 +1533,7 @@
       try {
         appData = JSON.parse(ev.target.result);
         saveData();
+        loadQueueForMode(adminFlowMode);
         alert('ഡാറ്റ വിജയകരമായി ലോഡ് ചെയ്തു!');
       } catch {
         alert('തെറ്റായ JSON ഫയൽ!');
@@ -1286,15 +1542,9 @@
     reader.readAsText(file);
   }
 
-  function resetToSampleData() {
-    if (!confirm('സാമ്പിൾ ഡാറ്റയിലേക്ക് റീസെറ്റ് ചെയ്യണമോ?')) return;
-    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    saveData();
-  }
-
   // ==================== INITIALIZE ====================
-  renderStageSimulatorButtons();
-  selectStudyMode('full-daily');
+  updateStudentBanner();
+  switchView('student', false);
 </script>
 
 </body>
